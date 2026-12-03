@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallax Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Shared Parallax Style */
+        .parallax {
+            height: 600px;
+            background-image: url("night-coding-workspace.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .parallax h2 {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            letter-spacing: 2px;
+        }
+
+        .content {
+            padding: 50px;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        .content p {
+            max-width: 1000px;
+            margin: auto;
+            font-size: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll;
+                height: 400px;
+            }
+
+            .parallax h2 {
+                font-size: 22px;
+            }
+
+            .content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero Section -->
+    <section class="parallax">
+        <h2>Evan Cooper</h2>
+    </section>
+
+    <!-- About -->
+    <section class="content">
+        <p>
+            Thank you for visiting my website. My programming journey began in middle school, when my friends and I would code Skript on Minecraft servers. I enjoy creating new projects with python as well as using different languages on video games such as Skript and Lua.
+
+            <br><br>
+
+            <strong>Languages:</strong> Python, Java, SQL, Lua, Skript, HTML
+
+            <br>
+
+            <strong>Skills:</strong> Data Analysis, Game Development, Customer Service, Problem Solving, Inventory and Supply Chain Management
+        </p>
+    </section>
+
+    <!-- Projects -->
+    <section class="parallax">
+        <h2>PROJECTS</h2>
+    </section>
+
+    <section class="content">
+        <p>
+            Tic-Tac-Toe • Password Generator • Survey Form • Tribute Page •
+            Guess the Number • Rock Paper Scissors • To-Do List • Notes App •
+            Travel Management System • Password Generator • Personal Budget Tracker
+        </p>
+    </section>
+
+    <!-- Achievements -->
+    <section class="parallax">
+        <h2>ACHIEVEMENTS</h2>
+    </section>
+
+    <section class="content">
+        <p>
+            Coordinated daily front-end operations at Wegmans Food Markets • Coordinated daily produce operations at Wegmans Food Markets • Expected Associates Degree in Computer Information Systems after current semester
+        </p>
+    </section>
+
+</body>
+
+</html>

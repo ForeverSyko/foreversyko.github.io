@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="photostyles.css">
+</head>
+<body>
+    <!-- Gallery heading -->
+    <div class="heading">
+        <h1>Car Image Gallery</h1>
+        <p>A collection of some of the world's coolest sports cars.</p>
+    </div>
+
+    <!-- Gallery pictures -->
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="audir8.jpg" alt="Audi R8" onclick="openModal(this.src)" loading="lazy">
+            <p>Audi R8</p>
+        </div>
+        <div class="gallery-item">
+            <img src="bmwm4.jpg" alt="BMW M4" onclick="openModal(this.src)" loading="lazy">
+            <p>BMW M4</p>
+        </div>
+        <div class="gallery-item">
+            <img src="ferrari.avif" alt="Ferrari 488" onclick="openModal(this.src)" loading="lazy">
+            <p>Ferrari 488</p>
+        </div>
+        <div class="gallery-item">
+            <img src="lamborghini.avif" alt="Lamborghini Huracán" onclick="openModal(this.src)" loading="lazy">
+            <p>Lamborghini Huracán</p>
+        </div>
+        <div class="gallery-item">
+            <img src="mclaren.avif" alt="Mclaren 720S" onclick="openModal(this.src)" loading="lazy">
+            <p>Mclaren 720S</p>
+        </div>
+        <div class="gallery-item">
+            <img src="mercedes.avif" alt="Mercedes-AMG GT" onclick="openModal(this.src)" loading="lazy">
+            <p>Mercedes-AMG GT</p>
+        </div>
+        <div class="gallery-item">
+            <img src="nissangtr.jfif" alt="Nissan GT-R" onclick="openModal(this.src)" loading="lazy">
+            <p>Nissan GT-R</p>
+        </div>
+        <div class="gallery-item">
+            <img src="porsche.avif" alt="Porsche 911 GT3 RS" onclick="openModal(this.src)" loading="lazy">
+            <p>Porsche 911 GT3 RS</p>
+        </div>
+    </div>
+
+    <!-- Image popup -->
+    <div id="myModal" class="modal" onclick="closeModal()">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage" alt="Enlarged gallery photo">
+    </div>
+
+    <script>
+        function openModal(src) {
+            document.getElementById("modalImage").src = src;
+            document.getElementById("myModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("myModal").style.display = "none";
+        }
+
+        // Press Escape to close the large picture.
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
