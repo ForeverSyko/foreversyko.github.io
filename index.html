@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evan Cooper's portfolio">
+    <title>Evan Cooper | Portfolio</title>
+
+    <style>
+        :root {
+            --navy: #11213a;
+            --navy-dark: #0b1629;
+            --blue: #3b82f6;
+            --blue-light: #eaf2ff;
+            --ink: #1a2940;
+            --muted: #5c6b80;
+            --border: #e0e7f0;
+            --background: #f5f7fb;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--background);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+
+        .site-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 17px;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--navy);
+            color: white;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--blue);
+        }
+
+        /* Main Introduction */
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 83% 15%,
+                    rgba(68, 132, 229, 0.25),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    120deg,
+                    var(--navy-dark),
+                    var(--navy)
+                );
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            align-items: center;
+            gap: 60px;
+            min-height: 470px;
+            padding: 72px 0;
+        }
+
+        .eyebrow {
+            margin: 0 0 15px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero .eyebrow {
+            color: #90bcff;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 66px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin: 0 0 20px;
+        }
+
+        .hero p.intro {
+            max-width: 560px;
+            color: #ced9e9;
+            font-size: 18px;
+            margin: 0 0 27px;
+        }
+
+        .hero-tags,
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .hero-tags span {
+            border: 1px solid rgba(255,255,255,0.24);
+            color: #e5eeff;
+            border-radius: 100px;
+            padding: 6px 13px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        /* Buttons */
+
+        .button {
+            display: inline-block;
+            padding: 11px 19px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            color: white;
+            background: var(--blue);
+        }
+
+        .button-primary:hover {
+            background: #2563eb;
+        }
+
+        .button-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,0.45);
+        }
+
+        .button-outline:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Profile Picture */
+
+        .portrait-wrap {
+            width: 100%;
+            max-width: 345px;
+            margin: auto;
+            position: relative;
+        }
+
+        .portrait-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 17px -15px -15px 17px;
+            border: 2px solid rgba(144,188,255,0.5);
+            border-radius: 25px;
+            z-index: 0;
+        }
+
+        .portrait {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 25px;
+            overflow: hidden;
+            background: linear-gradient(
+                145deg,
+                #345882,
+                #193456
+            );
+            box-shadow: 0 20px 55px rgba(0,0,0,0.25);
+        }
+
+        .portrait .placeholder {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: #c2d8fb;
+            font-size: 95px;
+            font-weight: 800;
+            letter-spacing: -5px;
+        }
+
+        .portrait img {
+            position: relative;
+            z-index: 2;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 28%;
+        }
+
+        /* General Sections */
+
+        section.content-section {
+            padding: 76px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .section-heading {
+            max-width: 690px;
+            margin-bottom: 27px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-size: clamp(29px, 4vw, 37px);
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 15px;
+            color: var(--blue);
+        }
+
+        .white-section {
+            background: var(--white);
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+        }
+
+        /* Information Cards */
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px;
+            box-shadow: 0 6px 22px rgba(16,36,68,0.035);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            color: var(--navy);
+            font-size: 19px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .card p + p {
+            margin-top: 12px;
+        }
+
+        .facts {
+            display: grid;
+            gap: 14px;
+        }
+
+        .facts strong {
+            display: block;
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        .facts span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Skills and Projects */
+
+        .skill-grid,
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-grid .card,
+        .project-grid .card {
+            height: 100%;
+        }
+
+        .tag-list span {
+            padding: 5px 11px;
+            border-radius: 7px;
+            background: var(--blue-light);
+            color: #225aab;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .project-label {
+            display: inline-block;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #2870d9;
+        }
+
+        .project-grid .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-grid .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(16,36,68,0.09);
+        }
+
+        /* Work Experience */
+
+        .timeline {
+            display: grid;
+            gap: 18px;
+        }
+
+        .timeline-item {
+            padding-left: 20px;
+            border-left: 3px solid var(--blue);
+        }
+
+        .timeline-item h3 {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        .timeline-item .meta {
+            margin: 3px 0 9px;
+            color: #3871b8;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .timeline-item p:last-child {
+            margin-bottom: 0;
+            color: var(--muted);
+        }
+
+        /* Contact Section */
+
+        .contact-panel {
+            padding: 40px;
+            border-radius: 18px;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .contact-panel h2 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .contact-panel p {
+            margin: 0;
+            color: #c8d4e5;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding: 23px 15px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 800px) {
+
+            .header-inner {
+                padding: 15px 0;
+                flex-direction: column;
+            }
+
+            nav {
+                gap: 12px 18px;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 42px;
+                padding: 58px 0;
+            }
+
+            .hero p.intro {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-tags,
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .portrait-wrap {
+                max-width: 270px;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-grid,
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .skill-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section.content-section {
+                padding: 55px 0;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .contact-panel {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 27px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="#home" class="brand">
+                <span class="brand-icon">EC</span>
+                Evan Cooper
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero" id="home">
+            <div class="container hero-inner">
+
+                <div>
+                    <p class="eyebrow">Welcome to my portfolio</p>
+
+                    <h1>Hi, I'm Evan Cooper.</h1>
+
+                    <p class="intro">
+                        I'm a Computer Information Systems student
+                        interested in data analytics, programming,
+                        and building technology that solves real
+                        problems.
+                    </p>
+
+                    <div class="hero-tags">
+                        <span>Data Analytics</span>
+                        <span>Programming</span>
+                        <span>Web Development</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#projects"
+                           class="button button-primary">
+                            Explore My Work
+                        </a>
+
+                        <a href="#contact"
+                           class="button button-outline">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROFILE PICTURE -->
+                <!-- Put portrait.png in the same folder -->
+
+                <div class="portrait-wrap">
+                    <div class="portrait">
+
+                        <span class="placeholder"
+                              aria-hidden="true">EC</span>
+
+                        <img src="picture.jpg"
+                             alt="Portrait of Evan Cooper"
+                             onerror="this.style.display='none'">
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+
+        <section id="about" class="content-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">About me</p>
+
+                    <h2>
+                        Curious about technology.
+                        Focused on learning.
+                    </h2>
+                </div>
+
+                <div class="two-columns">
+
+                    <article class="card">
+                        <h3>My Background</h3>
+
+                        <p>
+                            My interest in programming started in
+                            middle school when my friends and I
+                            experimented with Skript on Minecraft
+                            servers. That experience inspired me to
+                            explore other programming languages and
+                            build projects of my own.
+                        </p>
+
+                        <p>
+                            Today, I'm studying Computer Information
+                            Systems and developing skills in data
+                            analysis, programming, and web development.
+                            I enjoy solving problems and finding
+                            practical ways to use technology.
+                        </p>
+                    </article>
+
+                    <aside class="card">
+                        <h3>At a Glance</h3>
+
+                        <div class="facts">
+
+                            <div>
+                                <strong>Studying</strong>
+                                <span>
+                                    Computer Information Systems
+                                </span>
+                            </div>
+
+                            <div>
+                                <strong>Career Interest</strong>
+                                <span>Data Analytics</span>
+                            </div>
+
+                            <div>
+                                <strong>Enjoy</strong>
+                                <span>
+                                    Coding, game development,
+                                    and problem-solving
+                                </span>
+                            </div>
+
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+
+        <section id="education"
+                 class="content-section white-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Education</p>
+                    <h2>Building a strong foundation</h2>
+                </div>
+
+                <div class="two-columns">
+
+                    <article class="card">
+                        <div class="timeline-item">
+
+                            <h3>Mercer County Community College</h3>
+
+                            <p class="meta">
+                                Computer Information Systems
+                                · 2025–Present
+                            </p>
+
+                            <p>
+                                Studying information systems,
+                                programming, and practical
+                                technology skills.
+                            </p>
+
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="timeline-item">
+
+                            <h3>Bordentown Regional High School</h3>
+
+                            <p class="meta">
+                                High School Education
+                            </p>
+
+                            <p>
+                                Developed teamwork and leadership
+                                skills through cross-country
+                                and track.
+                            </p>
+
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+
+        <section id="skills" class="content-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">
+                        Technical &amp; Professional Skills
+                    </p>
+
+                    <h2>Tools and strengths</h2>
+
+                    <p>
+                        A mix of classroom experience,
+                        personal projects, and work experience.
+                    </p>
+                </div>
+
+                <div class="skill-grid">
+
+                    <article class="card">
+                        <h3>Programming</h3>
+
+                        <div class="tag-list">
+                            <span>Python</span>
+                            <span>Java</span>
+                            <span>SQL</span>
+                            <span>Lua</span>
+                            <span>Skript</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h3>Web &amp; Data Tools</h3>
+
+                        <div class="tag-list">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>Excel</span>
+                            <span>Microsoft Access</span>
+                            <span>Data Analysis</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h3>Professional Skills</h3>
+
+                        <div class="tag-list">
+                            <span>Leadership</span>
+                            <span>Customer Service</span>
+                            <span>Problem-Solving</span>
+                            <span>Inventory Management</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+
+        <section id="projects"
+                 class="content-section white-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Selected projects</p>
+
+                    <h2>Things I've worked on</h2>
+
+                    <p>
+                        Examples of what I'm exploring through
+                        coding, web design, and personal projects.
+                    </p>
+                </div>
+
+                <div class="project-grid">
+
+                    <article class="card">
+                        <span class="project-label">
+                            Programming
+                        </span>
+
+                        <h3>Personal Budget Tracker</h3>
+
+                        <p>
+                            A project focused on organizing
+                            financial information and working
+                            with budgets.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <span class="project-label">
+                            Game Development
+                        </span>
+
+                        <h3>Gearworks</h3>
+
+                        <p>
+                            A 2D incremental game project built
+                            around gears, power generation,
+                            and progression.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <span class="project-label">
+                            Web Development
+                        </span>
+
+                        <h3>Website Projects</h3>
+
+                        <p>
+                            Web pages created while learning
+                            HTML and CSS, including a festival
+                            website and project gallery.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <span class="project-label">
+                            Programming
+                        </span>
+
+                        <h3>Travel Management System</h3>
+
+                        <p>
+                            A programming project exploring
+                            how travel-related information
+                            can be organized.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <span class="project-label">
+                            Programming
+                        </span>
+
+                        <h3>Password Generator</h3>
+
+                        <p>
+                            A small coding project to practice
+                            programming logic and working
+                            with user input.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <span class="project-label">
+                            Programming
+                        </span>
+
+                        <h3>To-Do List</h3>
+
+                        <p>
+                            A practical project focused on
+                            keeping track of tasks and
+                            improving organization.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Section -->
+
+        <section id="experience" class="content-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">
+                        Experience &amp; Leadership
+                    </p>
+
+                    <h2>
+                        Experience beyond the classroom
+                    </h2>
+                </div>
+
+                <div class="two-columns">
+
+                    <article class="card">
+                        <h3>Work Experience</h3>
+
+                        <div class="timeline">
+
+                            <div class="timeline-item">
+                                <h3>
+                                    Produce Coordinator · Wegmans
+                                </h3>
+
+                                <p class="meta">
+                                    April 2026–Present
+                                </p>
+
+                                <p>
+                                    Help coordinate produce department
+                                    operations and support daily
+                                    team responsibilities.
+                                </p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h3>
+                                    Front End Coordinator · Wegmans
+                                </h3>
+
+                                <p class="meta">
+                                    August 2024–April 2026
+                                </p>
+
+                                <p>
+                                    Helped coordinate front-end
+                                    operations and supported
+                                    customers and coworkers.
+                                </p>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h3>Leadership</h3>
+
+                        <div class="timeline-item">
+
+                            <h3>
+                                Cross-Country &amp; Track Captain
+                            </h3>
+
+                            <p class="meta">
+                                Bordentown Regional High School
+                            </p>
+
+                            <p>
+                                Built teamwork, consistency,
+                                communication, and leadership
+                                skills through athletics.
+                            </p>
+
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+
+        <section id="contact"
+                 class="content-section white-section">
+
+            <div class="container">
+
+                <div class="contact-panel">
+
+                    <div>
+                        <p class="eyebrow">Get in touch</p>
+
+                        <h2>Let's connect.</h2>
+
+                        <p>
+                            Interested in connecting about
+                            technology, projects,
+                            or opportunities?
+                        </p>
+                    </div>
+
+                    <div class="contact-links">
+
+                        <a class="button button-primary"
+                           href="mailto:ecoop415@icloud.com">
+                            Email Me
+                        </a>
+
+                        <a class="button button-outline"
+                           href="https://github.com/ForeverSyko"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        &copy; 2026 Evan Cooper.
+        Built with HTML &amp; CSS.
+    </footer>
+
+</body>
+</html>
