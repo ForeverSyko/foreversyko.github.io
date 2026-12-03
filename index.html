@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -538,6 +537,78 @@
                 scroll-behavior: auto;
             }
         }
+
+        /* Portfolio upgrade: clickable project showcase */
+        .site-header { background: rgba(255,255,255,.97); backdrop-filter: blur(12px); }
+        nav a[href="#projects"] { color: #225aab; }
+        nav a:focus-visible, .button:focus-visible, .brand:focus-visible, .project-card:focus-visible {
+            outline: 3px solid #2563eb; outline-offset: 4px;
+        }
+        .hero .button-primary, .contact-panel .button-primary { background: #2563eb; }
+        .hero .button-primary:hover, .contact-panel .button-primary:hover { background: #1d4ed8; }
+        .hero-inner { min-height: 430px; }
+        .section-heading .eyebrow { color: #225aab; }
+        .project-heading { max-width: 760px; }
+        .project-summary {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+            font-size: 13px; font-weight: 600; color: var(--muted);
+            border-top: 1px solid var(--border); padding-top: 15px; margin: 0 0 24px;
+        }
+        .project-summary strong { color: var(--navy); font-size: 21px; margin-right: 3px; }
+        .live-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .project-card {
+            display: flex; flex-direction: column; overflow: hidden;
+            background: #fff; border: 1px solid var(--border); border-radius: 16px;
+            box-shadow: 0 7px 23px rgba(16,36,68,.055);
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+        .project-card:hover, .project-card:focus-visible {
+            transform: translateY(-5px); box-shadow: 0 14px 34px rgba(16,36,68,.12); border-color: #91b5ee;
+        }
+        .project-visual {
+            position: relative; isolation: isolate; height: 168px; overflow: hidden;
+            display: grid; place-items: center; background: linear-gradient(135deg,#163255,#254c78); color: white;
+        }
+        .project-visual::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg,rgba(8,18,34,.32),transparent 42%,rgba(8,18,34,.64)); }
+        .project-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .35s; }
+        .project-card:hover img { transform: scale(1.05); }
+        .visual-guide { background: linear-gradient(135deg,#0d2339,#325775); }
+        .visual-gallery { background: linear-gradient(135deg,#1a2633,#4f677c); }
+        .visual-restaurant { background: linear-gradient(135deg,#502f32,#a55748); }
+        .visual-parallax { background: linear-gradient(135deg,#1c2849,#536eaa); }
+        .visual-parallax img { object-position: center 75%; filter: saturate(.65); }
+        .visual-survey { background: linear-gradient(135deg,#244d62,#397a87); }
+        .visual-tribute { background: linear-gradient(135deg,#424568,#77769c); }
+        .visual-contact { background: linear-gradient(135deg,#203b62,#487bb0); }
+        .visual-first { background: linear-gradient(135deg,#16263d,#304b65); }
+        .project-number { position: absolute; top: 12px; left: 14px; padding: 3px 9px; background: rgba(11,22,41,.78); border: 1px solid rgba(255,255,255,.24); border-radius: 6px; color: white; font-size: 12px; font-weight: 700; }
+        .visual-category { position: absolute; left: 15px; bottom: 13px; font-size: 12px; font-weight: 700; letter-spacing: .4px; color: white; text-shadow: 0 1px 6px #000; }
+        .mini-form, .mini-tribute { width: 128px; display: grid; gap: 5px; padding: 12px; background: rgba(255,255,255,.92); border-radius: 8px; box-shadow: 0 8px 25px #0003; transform: translateY(-5px); }
+        .mini-form i, .mini-tribute i { width: 44%; height: 4px; border-radius: 4px; background: #92a9be; }
+        .mini-form b { height: 12px; border: 1px solid #a4bdcf; border-radius: 3px; }
+        .mini-form .mini-submit { background: #397a87; width: 45%; border: none; }
+        .mini-tribute { justify-items: center; gap: 8px; }
+        .mini-avatar { width: 39px; height: 39px; border-radius: 50%; background: #a4a4bf; }
+        .mini-tribute b { width: 55%; height: 5px; background: #52577a; border-radius: 5px; }
+        .mini-tribute i { width: 85%; }
+        .mini-tribute i:last-child { width: 62%; }
+        .mini-envelope { width: 92px; color: #e3eeff; transform: translateY(-7px); }
+        .mini-envelope svg { display: block; width: 100%; }
+        .mini-code { display: grid; gap: 3px; color: #c5e4ff; font: 600 13px/1.6 Consolas,monospace; transform: translateY(-5px); }
+        .mini-code span:nth-child(2) { color: #b9efce; }
+        .project-body { display: flex; flex-direction: column; flex: 1; padding: 21px; }
+        .project-tech { font-size: 11px; color: #225aab; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .project-body h3 { font-size: 20px; color: var(--navy); line-height: 1.35; margin: 8px 0; }
+        .project-body p { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+        .project-open { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 13px; border-top: 1px solid var(--border); color: #225aab; font-size: 14px; font-weight: 750; }
+        .project-open span { font-size: 19px; line-height: 1; }
+        .personal-heading { margin-top: 58px; }
+        .personal-projects .personal-card { background: #f8fafd; box-shadow: none; }
+        .personal-projects .personal-card:hover { transform: none; box-shadow: none; }
+        .contact-panel .eyebrow { color: #90bcff; }
+        @media (max-width: 800px) { .live-projects { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; } }
+        @media (max-width: 560px) { .live-projects { grid-template-columns: 1fr; } .project-visual { height: 185px; } .project-summary { gap: 8px 13px; } .personal-heading { margin-top: 42px; } section.content-section { scroll-margin-top: 150px; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } .project-card:hover, .project-card:focus-visible, .project-card:hover img { transform: none; } }
     </style>
 </head>
 
@@ -554,10 +625,10 @@
             </a>
 
             <nav aria-label="Main navigation">
+                <a href="#projects">Projects</a>
                 <a href="#about">About</a>
                 <a href="#education">Education</a>
                 <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
                 <a href="#experience">Experience</a>
                 <a href="#contact">Contact</a>
             </nav>
@@ -593,7 +664,7 @@
                     <div class="hero-actions">
                         <a href="#projects"
                            class="button button-primary">
-                            Explore My Work
+                            Explore My Projects
                         </a>
 
                         <a href="#contact"
@@ -604,7 +675,7 @@
                 </div>
 
                 <!-- PROFILE PICTURE -->
-                <!-- Put portrait.png in the same folder -->
+                <!-- Put picture.jpg in the same folder -->
 
                 <div class="portrait-wrap">
                     <div class="portrait">
@@ -619,6 +690,193 @@
                     </div>
                 </div>
 
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="content-section white-section">
+            <div class="container">
+                <div class="section-heading project-heading">
+                    <p class="eyebrow">01 / My work</p>
+                    <h2>Explore my web projects.</h2>
+                    <p>From my first HTML page to more advanced layouts, these projects show my progress in web development. Select any project to open the original website in a new tab.</p>
+                </div>
+                <div class="project-summary"><span><strong>08</strong> web projects</span><span>HTML &amp; CSS</span><span>Classroom portfolio</span></div>
+                <div class="project-grid live-projects">
+                    <a class="project-card" href="documentation.html" target="_blank" rel="noopener" aria-label="View PC Building Guide (opens in a new tab)">
+                        <div class="project-visual visual-guide" aria-hidden="true">
+                            <img src="night-coding-workspace.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                            <span class="project-number">01</span>
+                            <span class="visual-category">Technical documentation</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tech">HTML · CSS</span>
+                            <h3>PC Building Guide</h3>
+                            <p>A guide to PC components and the computer-building process.</p>
+                            <span class="project-open">View project <span aria-hidden="true">&#8599;</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="photogallery.html" target="_blank" rel="noopener" aria-label="View Automotive Photo Gallery (opens in a new tab)">
+                        <div class="project-visual visual-gallery" aria-hidden="true">
+                            <img src="audir8.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                            <span class="project-number">02</span>
+                            <span class="visual-category">Photo gallery</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tech">HTML · CSS</span>
+                            <h3>Automotive Photo Gallery</h3>
+                            <p>An automotive-themed gallery showcasing performance cars.</p>
+                            <span class="project-open">View project <span aria-hidden="true">&#8599;</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="restuarantwebsite.html" target="_blank" rel="noopener" aria-label="View Restaurant Website (opens in a new tab)">
+                        <div class="project-visual visual-restaurant" aria-hidden="true">
+                            <img src="sushibackground.png" alt="" loading="lazy" onerror="this.style.display='none'">
+                            <span class="project-number">03</span>
+                            <span class="visual-category">Website design</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tech">HTML · CSS</span>
+                            <h3>Restaurant Website</h3>
+                            <p>A restaurant-themed website with sushi imagery.</p>
+                            <span class="project-open">View project <span aria-hidden="true">&#8599;</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="parallax.html" target="_blank" rel="noopener" aria-label="View Parallax Website (opens in a new tab)">
+                        <div class="project-visual visual-parallax" aria-hidden="true">
+                            <img src="night-coding-workspace.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                            <span class="project-number">04</span>
+                            <span class="visual-category">Visual design</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tech">HTML · CSS</span>
+                            <h3>Parallax Website</h3>
+                            <p>An experiment with layered backgrounds and scrolling effects.</p>
+                            <span class="project-open">View project <span aria-hidden="true">&#8599;</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="survey.html" target="_blank" rel="noopener" aria-label="View Survey Form (opens in a new tab)">
+                        <div class="project-visual visual-survey" aria-hidden="true">
+                            <div class="mini-form"><i></i><b></b><i></i><b></b><i></i><b class="mini-submit"></b></div>
+                            <span class="project-number">05</span>
+                            <span class="visual-category">Forms</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tech">HTML · CSS</span>
+                            <h3>Survey Form</h3>
+                            <p>A classroom project exploring web forms and user input.</p>
+                            <span class="project-open">View project <span aria-hidden="true">&#8599;</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="tribute.html" target="_blank" rel="noopener" aria-label="View Tribute Page (opens in a new tab)">
+                        <div class="project-visual visual-tribute" aria-hidden="true">
+                            <div class="mini-tribute"><div class="mini-avatar"></div><b></b><i></i><i></i></div>
+                            <span class="project-number">06</span>
+                            <span class="visual-category">Content design</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tech">HTML · CSS</span>
+                            <h3>Tribute Page</h3>
+                            <p>A tribute-page assignment focused on organizing content on the web.</p>
+                            <span class="project-open">View project <span aria-hidden="true">&#8599;</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="contact.html" target="_blank" rel="noopener" aria-label="View Contact Page (opens in a new tab)">
+                        <div class="project-visual visual-contact" aria-hidden="true">
+                            <div class="mini-envelope"><svg viewBox="0 0 100 72" aria-hidden="true"><rect x="3" y="3" width="94" height="66" rx="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 9L50 43 94 9M6 63L36 34M94 63L64 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></div>
+                            <span class="project-number">07</span>
+                            <span class="visual-category">Web page</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tech">HTML · CSS</span>
+                            <h3>Contact Page</h3>
+                            <p>A standalone contact-page project from my web development coursework.</p>
+                            <span class="project-open">View project <span aria-hidden="true">&#8599;</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="FirstHTML.html" target="_blank" rel="noopener" aria-label="View My First HTML Page (opens in a new tab)">
+                        <div class="project-visual visual-first" aria-hidden="true">
+                            <div class="mini-code"><span>&lt;html&gt;</span><span>&nbsp; &lt;h1&gt;Hello!&lt;/h1&gt;</span><span>&lt;/html&gt;</span></div>
+                            <span class="project-number">08</span>
+                            <span class="visual-category">HTML foundations</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tech">HTML</span>
+                            <h3>My First HTML Page</h3>
+                            <p>An early project that shows where my web development journey began.</p>
+                            <span class="project-open">View project <span aria-hidden="true">&#8599;</span></span>
+                        </div>
+                    </a>
+                </div>
+                <div class="section-heading personal-heading">
+                    <p class="eyebrow">Beyond web development</p>
+                    <h2>Other coding projects</h2>
+                    <p>A few other projects I have worked on in programming and game development.</p>
+                </div>
+                <div class="project-grid personal-projects">
+                    <article class="card personal-card">
+<span class="project-label">
+                            Programming
+                        </span>
+<h3>Personal Budget Tracker</h3>
+<p>
+                            A project focused on organizing
+                            financial information and working
+                            with budgets.
+                        </p>
+</article>
+                    <article class="card personal-card">
+<span class="project-label">
+                            Game Development
+                        </span>
+<h3>Gearworks</h3>
+<p>
+                            A 2D incremental game project built
+                            around gears, power generation,
+                            and progression.
+                        </p>
+</article>
+                    <article class="card personal-card">
+<span class="project-label">
+                            Programming
+                        </span>
+<h3>Travel Management System</h3>
+<p>
+                            A programming project exploring
+                            how travel-related information
+                            can be organized.
+                        </p>
+</article>
+                    <article class="card personal-card">
+<span class="project-label">
+                            Programming
+                        </span>
+<h3>Password Generator</h3>
+<p>
+                            A small coding project to practice
+                            programming logic and working
+                            with user input.
+                        </p>
+</article>
+                    <article class="card personal-card">
+<span class="project-label">
+                            Programming
+                        </span>
+<h3>To-Do List</h3>
+<p>
+                            A practical project focused on
+                            keeping track of tasks and
+                            improving organization.
+                        </p>
+</article>
+                </div>
             </div>
         </section>
 
@@ -805,114 +1063,6 @@
             </div>
         </section>
 
-        <!-- Projects Section -->
-
-        <section id="projects"
-                 class="content-section white-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <p class="eyebrow">Selected projects</p>
-
-                    <h2>Things I've worked on</h2>
-
-                    <p>
-                        Examples of what I'm exploring through
-                        coding, web design, and personal projects.
-                    </p>
-                </div>
-
-                <div class="project-grid">
-
-                    <article class="card">
-                        <span class="project-label">
-                            Programming
-                        </span>
-
-                        <h3>Personal Budget Tracker</h3>
-
-                        <p>
-                            A project focused on organizing
-                            financial information and working
-                            with budgets.
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <span class="project-label">
-                            Game Development
-                        </span>
-
-                        <h3>Gearworks</h3>
-
-                        <p>
-                            A 2D incremental game project built
-                            around gears, power generation,
-                            and progression.
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <span class="project-label">
-                            Web Development
-                        </span>
-
-                        <h3>Website Projects</h3>
-
-                        <p>
-                            Web pages created while learning
-                            HTML and CSS, including a festival
-                            website and project gallery.
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <span class="project-label">
-                            Programming
-                        </span>
-
-                        <h3>Travel Management System</h3>
-
-                        <p>
-                            A programming project exploring
-                            how travel-related information
-                            can be organized.
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <span class="project-label">
-                            Programming
-                        </span>
-
-                        <h3>Password Generator</h3>
-
-                        <p>
-                            A small coding project to practice
-                            programming logic and working
-                            with user input.
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <span class="project-label">
-                            Programming
-                        </span>
-
-                        <h3>To-Do List</h3>
-
-                        <p>
-                            A practical project focused on
-                            keeping track of tasks and
-                            improving organization.
-                        </p>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
         <!-- Work Experience Section -->
 
         <section id="experience" class="content-section">
@@ -1043,7 +1193,7 @@
 
     <footer>
         &copy; 2026 Evan Cooper.
-        Built with HTML &amp; CSS.
+        Built with HTML &amp; CSS. &nbsp; <a href="#home" style="color:#225aab;font-weight:600">Back to top &uarr;</a>
     </footer>
 
 </body>
